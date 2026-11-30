@@ -72,7 +72,7 @@ export class User {
   @Prop()
   referralCode?: string;
 
-  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User' })
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User', index: true })
   referredBy?: Types.ObjectId;
 }
 

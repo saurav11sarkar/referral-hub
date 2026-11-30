@@ -13,6 +13,7 @@ import { VideoModule } from './app/module/video/video.module';
 import { ProductModule } from './app/module/product/product.module';
 import { OrderModule } from './app/module/order/order.module';
 import { BannerModule } from './app/module/banner/banner.module';
+import { GenerationModule } from './app/module/generation/generation.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { BannerModule } from './app/module/banner/banner.module';
     ProductModule,
     OrderModule,
     BannerModule,
+    GenerationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
