@@ -12,6 +12,7 @@ import { TaskModule } from './app/module/task/task.module';
 import { VideoModule } from './app/module/video/video.module';
 import { ProductModule } from './app/module/product/product.module';
 import { OrderModule } from './app/module/order/order.module';
+import { BannerModule } from './app/module/banner/banner.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { OrderModule } from './app/module/order/order.module';
     VideoModule,
     ProductModule,
     OrderModule,
+    BannerModule,
   ],
   controllers: [AppController],
   providers: [AppService],
