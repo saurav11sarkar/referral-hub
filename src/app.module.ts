@@ -14,6 +14,7 @@ import { ProductModule } from './app/module/product/product.module';
 import { OrderModule } from './app/module/order/order.module';
 import { BannerModule } from './app/module/banner/banner.module';
 import { GenerationModule } from './app/module/generation/generation.module';
+import { PackageModule } from './app/module/package/package.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { GenerationModule } from './app/module/generation/generation.module';
     OrderModule,
     BannerModule,
     GenerationModule,
+    PackageModule,
   ],
   controllers: [AppController],
   providers: [AppService],
