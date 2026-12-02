@@ -10,6 +10,7 @@ import { isObjectIdOrHexString, Model, mongo } from 'mongoose';
 import { User } from '../user/entities/user.entity';
 import { CreatePackageDto } from './dto/create-package.dto';
 import { CreatePackagePurchaseDto } from './dto/create-package-purchase.dto';
+import { UpdatePackageDto } from './dto/update-package.dto';
 import { Package } from './entities/package.entity';
 import { PackagePurchase } from './entities/package-purchase.entity';
 import { IFilterParams } from 'src/app/helpers/pick';
@@ -115,7 +116,12 @@ export class PackageService {
   }
 
   getAllPurchases(status: unknown) {
-    if (status !== 'pending' && status !== 'active' && status !== 'all') {
+    if (
+      status !== 'pending' &&
+      status !== 'active' &&
+      status !== 'rejected' &&
+      status !== 'all'
+    ) {
       throw new BadRequestException('Invalid package purchase status');
     }
 
@@ -152,5 +158,31 @@ export class PackageService {
     }
 
     throw new ConflictException('Package purchase is not pending');
+  }
+
+  async updatePackage(id: string, dto: UpdatePackageDto) {
+    const result = await this.packageModel.findByIdAndUpdate(
+      id,
+      { $set: dto },
+      { new: true, runValidators: true },
+    );
+    if (!result) throw new NotFoundException('Package not found');
+    return result;
+  }
+
+  async rejectPurchase(id: string, adminId: string, note?: string) {
+    const result = await this.purchases.findOneAndUpdate(
+      { _id: id, status: 'pending' },
+      {
+        $set: {
+          status: 'rejected',
+          rejectedBy: adminId,
+          rejectionNote: note?.trim() || undefined,
+        },
+      },
+      { new: true },
+    );
+    if (!result) throw new ConflictException('Package purchase is not pending');
+    return result;
   }
 }

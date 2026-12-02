@@ -66,6 +66,9 @@ export class User {
   @Prop({ default: 0, min: 0, select: false })
   tokenBalance?: number;
 
+  @Prop({ select: false })
+  walletRevision?: number;
+
   @Prop()
   verifiedForget: boolean;
 

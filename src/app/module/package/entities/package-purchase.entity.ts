@@ -33,8 +33,18 @@ export class PackagePurchase {
   @Prop({ required: true })
   transactionId!: string;
 
-  @Prop({ type: String, enum: ['pending', 'active'], default: 'pending' })
-  status!: 'pending' | 'active';
+  @Prop({
+    type: String,
+    enum: ['pending', 'active', 'rejected'],
+    default: 'pending',
+  })
+  status!: 'pending' | 'active' | 'rejected';
+
+  @Prop({ trim: true })
+  rejectionNote?: string;
+
+  @Prop({ type: MongoSchema.Types.ObjectId, ref: User.name })
+  rejectedBy?: Types.ObjectId;
 
   @Prop({ type: MongoSchema.Types.ObjectId, ref: User.name })
   approvedBy?: Types.ObjectId;

@@ -1,5 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsIn, IsMongoId, IsString, Matches } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsIn,
+  IsMongoId,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 import { MOBILE_PAYMENT_METHODS } from '../../order/entities/order.entity';
 
 export class CreatePackagePurchaseDto {
@@ -20,4 +27,12 @@ export class CreatePackagePurchaseDto {
   @IsString()
   @Matches(/\S/)
   transactionId!: string;
+}
+
+export class RejectPackagePurchaseDto {
+  @ApiPropertyOptional({ example: 'Transaction ID could not be verified' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  note?: string;
 }

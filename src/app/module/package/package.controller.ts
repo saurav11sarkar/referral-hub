@@ -19,7 +19,11 @@ import pick from '../../helpers/pick';
 import AuthGuard from '../../middlewares/auth.guard';
 import { AdminPermissionService } from '../admin-permission/admin-permission.service';
 import { CreatePackageDto } from './dto/create-package.dto';
-import { CreatePackagePurchaseDto } from './dto/create-package-purchase.dto';
+import {
+  CreatePackagePurchaseDto,
+  RejectPackagePurchaseDto,
+} from './dto/create-package-purchase.dto';
+import { UpdatePackageDto } from './dto/update-package.dto';
 import { PackageService } from './package.service';
 
 @ApiTags('Packages')
@@ -177,7 +181,7 @@ export class PackageController {
   @ApiQuery({
     name: 'status',
     required: false,
-    enum: ['pending', 'active', 'all'],
+    enum: ['pending', 'active', 'rejected', 'all'],
   })
   async getAllPurchases(@Req() req: Request) {
     await this.permissions.requirePermission(req.user!.id, 'packages.manage');
@@ -197,5 +201,33 @@ export class PackageController {
     await this.permissions.requirePermission(userId, 'packages.manage');
     const result = await this.packageService.approvePurchase(id, userId);
     return { message: 'Package purchase activated successfully', data: result };
+  }
+
+  @Patch(':id')
+  @UseGuards(AuthGuard('admin', 'superadmin'))
+  async updatePackage(
+    @Param('id') id: string,
+    @Req() req: Request,
+    @Body() dto: UpdatePackageDto,
+  ) {
+    await this.permissions.requirePermission(req.user!.id, 'packages.manage');
+    return { data: await this.packageService.updatePackage(id, dto) };
+  }
+
+  @Patch('purchases/:id/reject')
+  @UseGuards(AuthGuard('admin', 'superadmin'))
+  async rejectPurchase(
+    @Param('id') id: string,
+    @Req() req: Request,
+    @Body() dto?: RejectPackagePurchaseDto,
+  ) {
+    await this.permissions.requirePermission(req.user!.id, 'packages.manage');
+    return {
+      data: await this.packageService.rejectPurchase(
+        id,
+        req.user!.id,
+        dto?.note,
+      ),
+    };
   }
 }

@@ -15,6 +15,8 @@ import { OrderModule } from './app/module/order/order.module';
 import { BannerModule } from './app/module/banner/banner.module';
 import { GenerationModule } from './app/module/generation/generation.module';
 import { PackageModule } from './app/module/package/package.module';
+import { WalletModule } from './app/module/wallet/wallet.module';
+import { DashboardModule } from './app/module/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -31,6 +33,8 @@ import { PackageModule } from './app/module/package/package.module';
     BannerModule,
     GenerationModule,
     PackageModule,
+    WalletModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
